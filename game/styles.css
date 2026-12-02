@@ -1,0 +1,96 @@
+/* WORDSPARK — warm paper, ink, and one gold spark. No web fonts, no images. */
+:root {
+  --paper: #fdf6e3;
+  --ink: #2b2118;
+  --ink-soft: #6b5d4f;
+  --gold: #d99a00;
+  --gold-soft: #ffdf80;
+  --green: #2e7d32;
+  --red: #b3261e;
+  --card: #fffdf6;
+  --line: #e3d5b8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+#app { max-width: 1080px; margin: 0 auto; padding: 18px 28px 8px; }
+header { display: flex; align-items: baseline; gap: 14px; border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+.brand { font-size: 34px; font-weight: bold; letter-spacing: 2px; }
+.spark-mark { color: var(--gold); }
+.tagline { font-style: italic; color: var(--ink-soft); font-size: 17px; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.screen { padding: 22px 0 8px; }
+h1 { font-size: 46px; line-height: 1.08; margin: 6px 0 12px; }
+.spark-word { color: var(--gold); }
+.lede { font-size: 19px; line-height: 1.5; max-width: 720px; }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.rule { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; }
+.rule p { margin: 0; font-size: 16px; line-height: 1.45; }
+.rule-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; }
+.controls { font-size: 16px; color: var(--ink-soft); }
+.big-button {
+  font-family: inherit; font-size: 24px; font-weight: bold; cursor: pointer;
+  background: var(--gold); color: #241a00; border: 3px solid var(--ink); border-radius: 12px;
+  padding: 12px 28px; box-shadow: 4px 4px 0 var(--ink);
+}
+.big-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.text-button { font-family: inherit; font-size: 15px; background: none; border: none; cursor: pointer; color: var(--ink-soft); text-decoration: underline; padding: 0; }
+.best { font-size: 17px; font-weight: bold; }
+.opener-line { font-size: 16px; color: var(--ink-soft); }
+.howto { font-size: 16px; line-height: 1.5; max-width: 720px; background: var(--gold-soft); border-radius: 10px; padding: 10px 14px; }
+/* HUD */
+.hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.hud-box { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.hud-label { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); }
+.hud-value { font-size: 34px; font-weight: bold; line-height: 1.1; }
+.hud-value.low { color: var(--red); }
+.hud-sub { display: block; font-size: 14px; color: var(--ink-soft); }
+.spark-box { background: #fff3c4; border-color: var(--gold); }
+.spark-letter { font-size: 44px; font-weight: bold; color: var(--gold); line-height: 1; text-shadow: 0 0 12px var(--gold-soft); }
+.need { color: var(--green); }
+.timebar-wrap { height: 8px; background: var(--line); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.timebar { height: 100%; background: var(--green); width: 100%; }
+.golden { margin-top: 12px; text-align: center; font-weight: bold; font-size: 18px; color: #7a5200; background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: 10px; padding: 8px; }
+.play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+.play-left label { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 6px; }
+#word-input {
+  font-family: inherit; font-size: 30px; font-weight: bold; text-transform: uppercase;
+  width: 100%; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 10px; background: #fff;
+}
+#word-input:focus { outline: 3px solid var(--gold); }
+.chain-button {
+  font-family: inherit; font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 10px;
+  background: var(--ink); color: var(--paper); border: 3px solid var(--ink); border-radius: 10px; padding: 10px 22px;
+}
+.feedback { font-size: 18px; min-height: 26px; margin: 14px 0 6px; font-weight: bold; }
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--ink-soft); font-weight: normal; font-style: italic; }
+.hint { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+.play-right h2 { margin: 0 0 8px; font-size: 20px; }
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chain-word { background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 19px; font-weight: bold; }
+.chain-word.tail { border-color: var(--gold); background: #fff3c4; }
+.chain-arrow { font-size: 19px; font-weight: bold; color: var(--ink-soft); align-self: center; }
+.skip-button {
+  font-family: inherit; font-size: 16px; cursor: pointer; margin-top: 10px; margin-left: 8px;
+  background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 16px;
+}
+.skip-button:disabled { opacity: 0.4; cursor: default; }
+/* End screen */
+.final-score-line { font-size: 24px; }
+.final-score { font-size: 44px; font-weight: bold; color: var(--gold); }
+.stats { display: flex; gap: 16px; margin: 16px 0; }
+.stat { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 12px 18px; }
+.stat-value { display: block; font-size: 30px; font-weight: bold; }
+.stat-label { font-size: 14px; color: var(--ink-soft); }
+.final-chain-label { font-weight: bold; margin-bottom: 4px; }
+.final-chain { font-size: 19px; line-height: 1.7; background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.final-note { font-size: 18px; font-style: italic; }
+footer { border-top: 2px solid var(--line); margin-top: 18px; padding: 10px 0; font-size: 13px; color: var(--ink-soft); text-align: center; }

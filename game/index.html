@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDSPARK — chain words, catch the spark</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">WORD<span class="spark-mark">✦</span>SPARK</div>
+    <div class="tagline">Chain words. Catch the spark.</div>
+  </header>
+
+  <!-- Title / how-to-play -->
+  <section id="screen-title" class="screen">
+    <h1>Chain words.<br>Catch the <span class="spark-word">spark</span>.</h1>
+    <p class="lede">Ninety seconds. One chain of words. Every word you type must start with the
+      last letter of the word before it — and it must hold the <strong>spark letter</strong>.</p>
+    <div class="rules">
+      <div class="rule"><span class="rule-num">1</span><p><strong>Chain it.</strong> Your word starts with the last letter of the chain's tail word. <em>EMBER → RIVER → ROCKET…</em></p></div>
+      <div class="rule"><span class="rule-num">2</span><p><strong>Catch the spark.</strong> Every word must contain the big spark letter, shown in gold. It changes every 3 chained words.</p></div>
+      <div class="rule"><span class="rule-num">3</span><p><strong>Go golden.</strong> Every 5th chained word arms a GOLDEN WORD: your next word of 6+ letters scores ×3.</p></div>
+      <div class="rule"><span class="rule-num">4</span><p><strong>Stuck? Swap the spark.</strong> No word fits? Spend one of your 3 spark swaps for a fresh spark letter — then chain on.</p></div>
+    </div>
+    <p class="controls">⌨️ Type a word, press <strong>Enter</strong> to chain it &nbsp;·&nbsp; 🖱️ Click Start to play &nbsp;·&nbsp; 90 seconds, no repeats, streaks raise your multiplier</p>
+    <button id="start-button" class="big-button">▶ Start chaining</button>
+    <p class="best" id="best-title"></p>
+    <p class="opener-line">First word: <strong id="opener-preview"></strong> — the chain starts here.</p>
+    <button id="how-button" class="text-button">What is the spark? ▾</button>
+    <p id="howto" class="howto hidden">The spark is one letter, picked fresh every few words. A word only counts when it
+      holds that letter — so the same chain can never be played twice the same way. Short words keep
+      the chain alive; long words with the spark in them twice are worth the risk.</p>
+  </section>
+
+  <!-- Play -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">Time</span><span id="clock" class="hud-value">1:30</span><div class="timebar-wrap"><div id="timebar" class="timebar"></div></div></div>
+      <div class="hud-box"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span><span id="streak" class="hud-sub">×1.0 streak 0</span></div>
+      <div class="hud-box spark-box"><span class="hud-label">Spark letter</span><span id="spark-letter" class="spark-letter">E</span><span class="hud-sub">every word must hold it</span></div>
+      <div class="hud-box"><span class="hud-label">Must start with</span><span id="need-letter" class="hud-value need">R</span><span id="words-count" class="hud-sub">0 chained</span></div>
+    </div>
+    <div id="golden" class="golden hidden">★ GOLDEN WORD ARMED — next word of 6+ letters scores ×3 ★</div>
+    <div class="play-grid">
+      <div class="play-left">
+        <form id="word-form" autocomplete="off">
+          <label for="word-input">Your word</label>
+          <input id="word-input" type="text" maxlength="12" placeholder="type a word…" autofocus>
+          <button type="submit" class="chain-button">Chain it ⏎</button>
+          <button type="button" id="skip-button" class="skip-button">↻ New spark (3 left)</button>
+        </form>
+        <p id="feedback" class="feedback info"></p>
+        <p class="hint">Tip: words of 3–8 letters from the wordbook. No repeats. The spark changes every 3 words.</p>
+      </div>
+      <div class="play-right">
+        <h2>Your chain</h2>
+        <ol id="chain" class="chain"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="screen-over" class="screen hidden">
+    <h1>Time's up!</h1>
+    <p class="final-score-line">You scored <span id="final-score" class="final-score">0</span> points</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="final-words">0</span><span class="stat-label">words chained</span></div>
+      <div class="stat"><span class="stat-value" id="final-longest">—</span><span class="stat-label">longest word</span></div>
+    </div>
+    <p class="final-chain-label">Your chain:</p>
+    <p id="final-chain" class="final-chain"></p>
+    <p id="final-note" class="final-note"></p>
+    <p class="best" id="final-best"></p>
+    <button id="again-button" class="big-button">↻ Play again</button>
+  </section>
+
+  <footer>WORDSPARK · a 90-second word-chain game · works offline, keyboard + mouse</footer>
+</div>
+<p id="status" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
